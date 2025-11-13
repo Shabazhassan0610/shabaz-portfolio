@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shabaz Hassan — Portfolio</title>
+  <meta name="description" content="Portfolio of Shabaz Hassan — Front-End Developer. Projects: 3D Satellite Tracker, Virtual Pet Simulator. Built with Three.js, JavaScript, PHP, MySQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f1724;
+      --muted:#6b7280;
+      --accent-1:#6c5ce7;
+      --accent-2:#00b894;
+      --accent-3:#ff7675;
+      --card-bg:#fbfbff;
+      --radius:14px;
+      --container:1100px;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Poppins, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      opacity:0;
+      animation:fadeIn .7s ease forwards;
+    }
+    @keyframes fadeIn{to{opacity:1}}
+
+    html{scroll-behavior:smooth}
+
+    a{color:inherit;text-decoration:none}
+    header{
+      max-width:var(--container);
+      margin:28px auto;
+      padding:0 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{font-weight:700;font-size:20px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    .cta{
+      background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;
+      box-shadow:0 6px 18px rgba(108,92,231,0.12);transition:transform .18s ease, box-shadow .18s;
+    }
+    .cta:hover{transform:translateY(-3px)}
+
+    main{max-width:var(--container);margin:0 auto;padding:0 20px;}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:36px;
+      align-items:center;
+      margin:34px 0;
+      padding:36px;
+      border-radius:20px;
+      background: linear-gradient(120deg, rgba(108,92,231,0.12), rgba(0,184,148,0.08));
+      background-size:200% 200%;
+      animation:gradientMove 6s infinite alternate ease-in-out;
+    }
+    @keyframes gradientMove {0%{background-position:0% 50%}100%{background-position:100% 50%}}
+    .hero-left h1{font-size:2.1rem;margin:0 0 8px}
+    .hero-left p{color:var(--muted);margin:0 0 16px}
+    .hero-left .meta{color:var(--muted);font-size:14px;margin-top:8px}
+
+    .buttons{display:flex;gap:12px;margin-top:10px}
+    .btn-outline{border:1px solid rgba(0,0,0,0.08);padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--text);font-weight:600;background:transparent}
+    .hero-right{position:relative;display:flex;justify-content:center;align-items:center}
+
+    .device{
+      width:340px;height:220px;border-radius:18px;background:linear-gradient(180deg,#fff,#f3f2ff);
+      box-shadow:0 20px 50px rgba(50,50,93,0.08);display:flex;align-items:center;justify-content:center;transform:rotate(-3deg);transition:transform .3s ease;
+    }
+    .device:hover{transform:rotate(0deg) translateY(-6px)}
+
+    .accent-blob{
+      position:absolute;right:-18px;top:-28px;width:120px;height:120px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent-3),var(--accent-1));opacity:.12;filter:blur(18px);
+      animation:floatBlob 6s ease-in-out infinite alternate;
+    }
+    @keyframes floatBlob{from{transform:translate(0,0) scale(1)}to{transform:translate(20px,-20px) scale(1.08)}}
+
+    /* Sections */
+    section{margin:40px 0}
+    h2{margin:0 0 12px;font-size:1.25rem}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+    .about-card{background:var(--card-bg);padding:16px;border-radius:12px;box-shadow:0 8px 30px rgba(12,18,30,0.04)}
+    .quick-facts{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
+    .fact{display:flex;gap:8px;align-items:center}
+
+    /* SKILLS */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill-pill{background:#fff;border:1px solid rgba(0,0,0,0.04);padding:8px 12px;border-radius:999px;font-weight:600;color:var(--muted)}
+
+    /* PROJECTS */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .card{background:white;border-radius:12px;padding:16px;box-shadow:0 10px 30px rgba(12,18,30,0.06);transition:transform .22s cubic-bezier(.2,.9,.3,1),box-shadow .22s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(12,18,30,0.08)}
+    .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+    .project-thumb{width:100%;height:140px;border-radius:10px;object-fit:cover;margin-bottom:10px;border:1px solid rgba(0,0,0,0.04);background:#f6f6ff;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+    /* FOOTER */
+    footer{max-width:var(--container);margin:40px auto;padding:18px 20px;border-top:1px solid rgba(0,0,0,0.06);color:var(--muted);display:flex;flex-direction:column;gap:10px}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .socials{display:flex;gap:12px}
+
+    /* Responsive */
+    @media(max-width:920px){
+      .hero{grid-template-columns:1fr;text-align:center;padding:24px}
+      .about-grid{grid-template-columns:1fr}
+      header{padding:0 14px}
+      .hero-right{order:-1;margin-bottom:12px}
+      footer{padding:12px}
+    }
+    .fact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.fact-item {
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.fact-item strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 4px;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Shabaz Hassan</div>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home" aria-label="Intro">
+      <div class="hero-left">
+        <h1>Hi — I’m Shabaz.</h1>
+        <p>I’m a front-end developer and BCA student focused on building interactive, user-centered web experiences that blend design with functionality.</p>
+
+        <div class="buttons" aria-hidden="false">
+          <a href="SHABAZ-HASSAN_RESUME.pdf" download class="cta">Download Resume</a>
+          <a href="#projects" class="btn-outline">View Projects</a>
+        </div>
+
+        <div class="hero-meta meta" style="margin-top:12px;color:var(--muted)">Bangalore, India • Open to internships & junior roles • hassanshabaz1020@gmail.com</div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="accent-blob"></div>
+       <div class="project-thumb" style="height:140px; overflow:hidden; border-radius:10px;">
+  <img src="screenshot-satellite.png" alt="Screenshot" style="width:100%; height:100%; object-fit:cover;">
+</div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-label="About me">
+      <h2>About Me</h2>
+  <div class="about-grid">
+    <div>
+      <p>
+        I’m a front-end developer from Bangalore with a strong interest in building interactive, 
+        user-focused digital experiences. I enjoy combining clean design with functional code, 
+        creating smooth, responsive, and visually engaging interfaces.
+      </p>
+
+      <p>
+        I completed my <strong>Bachelor of Computer Applications (BCA)</strong> from 
+        <strong>Srinivas Institute of Technology, Srinivas University</strong> in 
+        <strong>April 2025</strong>. During my studies, I worked on several practical and academic 
+        projects that helped me understand web development, UI/UX, software architecture, and 
+        full-stack integration.
+      </p>
+
+      <p>
+        During internships at <strong>Unified Mentors</strong> and <strong>ITCA</strong>, I built real-world 
+        applications including a <strong>3D Satellite Tracking Tool</strong> (JavaScript, Three.js, satellite.js) 
+        and a <strong>Virtual Pet Simulator</strong> (HTML, CSS, JavaScript, PHP, MySQL). These strengthened my skills 
+        in frontend development, animations, backend logic, API handling, and responsive design.
+      </p>
+
+      <p>
+        I enjoy experimenting with new technologies, motion design, and interactive components, and my goal 
+        is to keep improving as a developer while building applications that are modern, intuitive, and meaningful.
+      </p>
+    </div>
+  </div>
+</section>
+
+    </section>
+
+<aside class="about-card">
+  <h3 style="margin-bottom:14px;">Quick Facts</h3>
+
+  <div class="fact-grid">
+    <div class="fact-item">
+  <strong>🎓 Education</strong>
+  BCA — Srinivas Institute of Technology, Srinivas University<br>
+  Completed April 2025
+</div>
+
+    <div class="fact-item">
+      <strong>📍 Location</strong>
+      Bangalore, India
+    </div>
+    <div class="fact-item">
+      <strong>📞 Contact</strong>
+      8660119868
+    </div>
+    <div class="fact-item">
+      <strong>✉️ Email</strong>
+      hassanshabaz1020@gmail.com
+    </div>
+    <div class="fact-item">
+      <strong>🔗 LinkedIn</strong>
+      <a href="https://www.linkedin.com/in/shabaz-hassan-a30a73299" target="_blank">View Profile</a>
+    </div>
+    <div class="fact-item">
+      <strong>🌐 Languages</strong>
+      English, Hindi, Urdu, Kannada
+    </div>
+  </div>
+</aside>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-label="Skills">
+      <h2>Skills</h2>
+      <div class="skills" style="margin-top:12px">
+        <div class="skill-pill">HTML</div>
+        <div class="skill-pill">CSS</div>
+        <div class="skill-pill">JavaScript</div>
+        <div class="skill-pill">Three.js</div>
+        <div class="skill-pill">satellite.js</div>
+        <div class="skill-pill">PHP</div>
+        <div class="skill-pill">MySQL</div>
+        <div class="skill-pill">Git</div>
+        <div class="skill-pill">Responsive Design</div>
+        <div class="skill-pill">Java</div>
+        <div class="skill-pill">C / C++</div>
+        <div class="skill-pill">Python</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-label="Projects">
+      <h2>Projects</h2>
+
+      <div class="projects-grid" style="margin-top:16px;">
+
+        <!-- Satellite Tracker -->
+        <article class="card" aria-labelledby="proj-sat-title">
+          <div class="meta">ITCA • 3D Satellite Tracker</div>
+          <h3 id="proj-sat-title">3D Satellite Tracking</h3>
+          <div class="project-thumb" style="height:140px; overflow:hidden; border-radius:10px;">
+  <img src="screenshot-satellite.png" alt="Screenshot" style="width:100%; height:100%; object-fit:cover;">
+</div>
+
+          <p>Real-time 3D satellite visualization using <strong>Three.js</strong> and <strong>satellite.js</strong>, visualizing TLE data and predicting satellite passes.</p>
+          <div style="display:flex;gap:10px;margin-top:10px;">
+            <a class="btn-outline" href="https://shabazhassan0610.github.io/satellite-position-tracker/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn-outline" href="https://github.com/Shabazhassan0610/satellite-position-tracker" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Virtual Pet -->
+        <article class="card" aria-labelledby="proj-pet-title">
+          <div class="meta">Unified Mentors • Virtual Pet</div>
+          <h3 id="proj-pet-title">Virtual Pet Simulator</h3>
+           <div class="project-thumb" style="height:140px; overflow:hidden; border-radius:10px;object-fit:cover;">
+  <img src="screenshot-pet.png" alt="Screenshot" style="width:100%; height:100%; object-fit:cover;">
+</div>
+          <p>Interactive web-based pet simulator with real-time state management, PHP backend, and MySQL persistence. Implemented authentication, responsive UI, and mini-game mechanics.</p>
+          <div style="display:flex;gap:10px;margin-top:10px;">
+            <a class="btn-outline" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn-outline" href="#" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+      </div>
+      <section id="other-projects" style="margin-top:40px;">
+  <h2>Other Projects</h2>   
+
+  <div class="projects-grid" style="margin-top:16px;">
+    
+    <!-- Payroll Management System -->
+    <article class="card">
+      <h3>Employee Payroll Management System</h3>
+      <p>Built using C++ with file handling and Turbo C++ graphics. Included login, employee record creation, salary computation (DA, HRA, PF, PT), and promotion features.</p>
+    </article>
+
+    <!-- Ticket Booking System -->
+    <article class="card">   
+      <h3>Ticket Booking System</h3>
+      <p>Developed using PHP, JavaScript, HTML, and MySQL. Enabled ticket selection, seat booking, responsive UI, and receipt generation with database storage.</p>
+    </article>
+
+    <!-- Student Attendance Management -->
+    <article class="card">
+      <h3>Student Attendance Management System</h3>
+      <p>Developed using ASP.NET, C#, and SQL Server. Included dashboard UI, login-based tracking, daily attendance, admin panel, and role-based access.</p>
+    </article>
+
+    <!-- 2D Platformer Game -->
+    <article class="card">
+      <h3>2D Platformer Game</h3>
+      <p>Created using Java and JavaFX with player movement, collision detection, gravity, and level transitions using object-oriented design.</p>
+    </article>
+
+  </div>
+</section>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact" aria-label="Contact">
+    <div class="footer-row">
+      <div>
+        <strong>Shabaz Hassan</strong><br>
+        Bangalore, India 560026<br>
+        <a href="tel:8660119868">8660119868</a> · <a href="mailto:hassanshabaz1020@gmail.com">hassanshabaz1020@gmail.com</a>
+      </div>
+
+      <div class="socials" aria-hidden="false">
+        <a href="https://github.com/Shabazhassan0610" target="_blank" rel="noopener">GitHub</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/shabaz-hassan-a30a73299" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div style="color:var(--muted);font-size:13px">© <strong>Shabaz Hassan</strong> — Front-End Developer</div>
+  </footer>
+
+</body>
+</html>
